@@ -10,4 +10,7 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     // Trae creador y asignado en la misma consulta: evita el N+1
     @EntityGraph(attributePaths = {"creador", "asignado"})
     List<Ticket> findByCreadorEmailOrderByFechaCreacionDesc(String email);
+
+    @EntityGraph(attributePaths = {"creador", "asignado"})
+    List<Ticket> findAllByOrderByFechaCreacionDesc();
 }
