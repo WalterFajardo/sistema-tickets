@@ -1,0 +1,26 @@
+<main class="acceso">
+  <form class="tarjeta" (submit)="$event.preventDefault(); enviar()">
+    <p class="marca">Soporte TI</p>
+    <h1>Revisa tu correo</h1>
+    <p>Enviamos un código de 6 dígitos a <strong>{{ pendiente.email }}</strong>. Vence en 10 minutos.</p>
+
+    <label for="codigo">Código</label>
+    <input id="codigo" class="codigo" type="text" inputmode="numeric" maxlength="6"
+           autocomplete="one-time-code" [formControl]="codigo">
+    @if (codigo.touched && codigo.invalid) {
+      <p class="error-campo">Escribe los 6 dígitos</p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Verificando…' : 'Verificar' }}
+    </button>
+    <p class="pie">
+      ¿No llegó? Revisa spam o
+      <a [routerLink]="pendiente.tipo === 'registro' ? '/registro' : '/login'">pide otro código</a>
+    </p>
+  </form>
+</main>
