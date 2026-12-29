@@ -1,0 +1,52 @@
+<main class="pagina columnas">
+  <form class="tarjeta" [formGroup]="form" (ngSubmit)="crear()">
+    <h2>Reportar un problema</h2>
+
+    <label for="titulo">Título</label>
+    <input id="titulo" type="text" formControlName="titulo" maxlength="150">
+    @if (form.controls.titulo.touched && form.controls.titulo.invalid) {
+      <p class="error-campo">Escribe un título</p>
+    }
+
+    <label for="descripcion">¿Qué ocurre?</label>
+    <textarea id="descripcion" rows="5" formControlName="descripcion" maxlength="2000"></textarea>
+    @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+      <p class="error-campo">Describe el problema</p>
+    }
+
+    <label for="prioridad">Prioridad</label>
+    <select id="prioridad" formControlName="prioridad">
+      @for (p of prioridades; track p) {
+        <option [value]="p">{{ nombrePrioridad[p] }}</option>
+      }
+    </select>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Enviando…' : 'Crear ticket' }}
+    </button>
+  </form>
+
+  <section>
+    <h1>Mis tickets</h1>
+    @for (t of tickets(); track t.id) {
+      <article class="ticket">
+        <div class="ticket-cabecera">
+          <h3>{{ t.titulo }}</h3>
+          <span class="estado" [attr.data-estado]="t.estado">{{ nombreEstado[t.estado] }}</span>
+        </div>
+        <p class="ticket-texto">{{ t.descripcion }}</p>
+        <p class="ticket-datos">
+          #{{ t.id }} · Prioridad {{ nombrePrioridad[t.prioridad].toLowerCase() }} ·
+          {{ t.fechaCreacion | date: 'd MMM y, HH:mm' }} ·
+          {{ t.asignado ? 'Atiende ' + t.asignado : 'Sin asignar' }}
+        </p>
+      </article>
+    } @empty {
+      <p class="vacio">{{ cargando() ? 'Cargando…' : 'Aún no has reportado ningún problema.' }}</p>
+    }
+  </section>
+</main>

@@ -1,1 +1,134 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --tinta: #16263b;
+  --tinta-suave: #56657a;
+  --fondo: #eef2f6;
+  --superficie: #ffffff;
+  --linea: #cfd8e3;
+  --acento: #0b5cad;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 16px/1.5 'Segoe UI', system-ui, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; }
+a { color: var(--acento); }
+
+/* Barra superior */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--tinta);
+  color: #fff;
+}
+.barra-usuario { margin-left: auto; }
+
+/* Formularios */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.acceso { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+.acceso .tarjeta { width: 100%; max-width: 400px; }
+.marca { color: var(--acento); font-weight: 600; margin-bottom: 0.25rem; }
+.tarjeta h1 { margin-bottom: 0.75rem; }
+
+label { margin-top: 1rem; margin-bottom: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+input, textarea, select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #8a99ab;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+textarea { resize: vertical; }
+.codigo { font-size: 1.6rem; letter-spacing: 0.4em; text-align: center; }
+:focus-visible { outline: 3px solid #7db4ea; outline-offset: 1px; }
+
+button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #084a8c; }
+button:disabled { background: #7b8a9c; cursor: progress; }
+.tarjeta button { margin-top: 1.5rem; }
+.boton-texto { background: transparent; padding: 0.3rem 0.5rem; text-decoration: underline; }
+.pie { margin-top: 1rem; font-size: 0.92rem; color: var(--tinta-suave); }
+
+/* Mensajes */
+.error-campo { margin-top: 0.25rem; color: var(--error); font-size: 0.88rem; }
+.error, .aviso { margin-top: 1rem; padding: 0.65rem 0.8rem; border-radius: 6px; }
+.error { background: #fbe9e7; color: var(--error); }
+.aviso { background: #e3f3e8; color: #17603a; }
+.vacio { margin-top: 1rem; color: var(--tinta-suave); }
+
+/* Paneles */
+.pagina { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem; }
+.columnas { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: start; }
+
+.ticket {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+.ticket-cabecera { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.ticket h3, .ticket-texto { overflow-wrap: anywhere; }
+.ticket-texto { margin-top: 0.35rem; white-space: pre-line; }
+.ticket-datos { margin-top: 0.6rem; font-size: 0.88rem; color: var(--tinta-suave); }
+
+.estado {
+  flex: none;
+  width: auto;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.estado[data-estado='ABIERTO'] { background: #fdeccd; color: #7a4600; }
+.estado[data-estado='EN_PROCESO'] { background: #d9e9fb; color: #0a4a8a; }
+.estado[data-estado='CERRADO'] { background: #dcf0e2; color: #17603a; }
+select.estado { padding: 0.35rem 0.6rem; border-color: currentColor; cursor: pointer; }
+select.estado option { background: #fff; color: var(--tinta); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.filtro { background: var(--superficie); color: var(--tinta); border: 1px solid var(--linea); }
+.filtro:hover { background: #e2e9f1; }
+.filtro[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+
+.tabla { overflow-x: auto; background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+th, td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; }
+th { font-size: 0.86rem; color: var(--tinta-suave); border-bottom: 1px solid var(--linea); }
+tr + tr td { border-top: 1px solid #e4eaf1; }
+td span { display: block; font-size: 0.88rem; color: var(--tinta-suave); }
+.celda-problema { max-width: 340px; overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  .columnas { grid-template-columns: 1fr; }
+}
